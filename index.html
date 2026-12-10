@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<link rel="manifest" href="data:application/manifest+json;charset=utf-8,{%22name%22: %22Crea tu ficha%22, %22short_name%22: %22Crea tu ficha%22, %22description%22: %22Fichas de personaje para D&D (oficial y homebrew) con tiradas, descansos y subida de nivel.%22, %22start_url%22: %22./%22, %22scope%22: %22./%22, %22display%22: %22standalone%22, %22orientation%22: %22portrait%22, %22background_color%22: %22%23171411%22, %22theme_color%22: %22%237c2d12%22, %22icons%22: [{%22src%22: %22data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAADX0lEQVR42u3du1HsQBRFUWLAxMQnwwmPMPBJAwN/oEZX3eeMVtUO4N2nVYM+rdbL7eNVergX/wUCSAAJIAEkASSABJAAkgASQAJIAEkACSABJIAkgASQABJAAkgCSLWAvr8+VRRAAkgAAQQQQAABJIAEkACaBuRW294AEkACCCCAAAIIIAEkgAACCCCAABJAAggggAACCCABJIAAAggggAASQAm9vwEE0AE9vwEE0ON6qg0BFKGn1xBAKXpKDQEUpKfREEBZeuoMARSnp8sQQIl6igwBFKqnxRBAuXoqDAEUrSffEEDpesINAVSgJ9kQQB16Yg0BVKMn0xBATXoCDQFUpifNEEB9eqIMAVSpJ8cQQK16QgwBVKwnwRBA3Xq2GwJoXs/4ru/JhgCa/+3ZAmiXIYDm/3LtArTFEEDz5z0bAa03BND8WfNeQIsNATR/zbUd0EpDAM1fsScAWmYIoPn7PWfLiDIE0PzdwgW/LjmGAJq/17zmL1SIIYDmn1QsO8tJMATQ/HOulWfK2w0BNP+UNBPQSYYAmn/Gvvhyfa8hgOZXaNzxsR3QuCGA5tf33PfxZIYAml8dlg9o0BBA82sL/8SRAGjKEEDzK1P/g+NpDAE0f1SKAB03dHVAZxySLkAHDV0a0EnHow7QEUPXBXTewfinjChADxu6KKBTj0QpoMcM+QUCyC+QcyDnQK7CXIW5D+Q+kDvR7kQD5FmYZ2Gexnsabz2Q9UBWJFqRCJA10dZEeyvDWxneC/NemDdTvZkKkHfjAbI7h9057A9kfyA7lNmhDCB7JAJkl1a7tNon2j7RlwJ0s1M9QKca8q0MgA4Z8rUegCLeL/O9sJsvFvpiIUDRhrbPDlCxoYTBAWo1FDI1QJWGckYGqM9Q1LwAlRlKGxagJkOBkwJUYyhzTIA6DMXOCFCBoeQBAUo3FD4dQNGG8kcDKNdQxVwAhRpqGQqgRENFEwEUZ6hrHICyDNXNAlCQocZBAEoxVDoFQBGGekcAaL+h6n8/QAJIAAEEEEAAASSABBBAAAEEEEACSAABBBBAAAEkgAQQQAABBBBAeg5AygwgASSAAAIIIIAAEkACSABJAAkgASSAJIAEkAASQBJAAkgACSAJIAEkgASQAJIAEkACSABJAAkgRfcDJXy3UomSw6MAAAAASUVORK5CYII=%22, %22sizes%22: %22192x192%22, %22type%22: %22image/png%22, %22purpose%22: %22any maskable%22}, {%22src%22: %22data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAIAAAB7GkOtAAANyklEQVR42u3dsXEVzRZGUcXQJiY+GRIeYcgnDRnyMChV3R7N9NmraiXw+jy+/YOkq7ffvxYAQW+eAEAAABAAAAQAAAEAQAAAEAAABAAAAQBAAAAQAAAEAAABAEAAABAAAAQAAAEAQAAAEAAABAAAAQBAAAAQAAAEAEAAABAAAAQAAAEAQAAAEAAABAAAAQBAAAAQAAAEAAABAEAAABAAAAQAAAEAQAAAEAAABAAAAQBAAAAQAAAEAEAAvAKAAAAgAAAIAAACAIAAACAAAAgAAAIAgAAAIAAACAAAAgCAAAAgAAAIAAAC8I+/738AbiEAAgAIgAAIACAAAiAAgAAIgAAAAiAAAgAIgAAIACAAAiAAgAAIgAAAAiAAAgAIgAAIACAAAiAAgAAIgAAAAiAAAAIgAAACIAAAAiAAAAIgAAACIAAAAiAAAAIgAAACUAjA6f/zAQMiAAIAGBABEADAgAiAAAAGRAAEADAgAiAAgAERAH8AQAAEwP0AARAA9wMEQADcDxAAAXA/QAAEwP0AARAA9wMMiAC4H2BABMD9AAMiAO4HGBABcD/AgAiA+wEGRADcDzAgAuB+gAERAPcDDIgAuB9gQATA/QADIgDuBxgQARAAwIAIgAAABkQABAAwIAIgAIABEQABAAyIAAgACIAAuB8gAALgfoAACID7AQIgAO4HCIAAuB8gAALgfoABEQD3AwyIALgfYEAEwP0AAyIA7gcYEAFwP8CACID7AQZEANwPMCAC4H6AAREA9wMMiAC4H2BABMD9AAMiAAIAGBABEADAgAiAAPBVP394BAEQAPcjuf6fPIUACID7UVx/DRAAAXA/uuuvAQIgAO5Hd/01QAAEwP3orr8GCIAAuB/d9dcAARAA96O7/hogAALgfnTXXwMEQADcj+76a4AACID70V1/DRAAAXA/uuuvAQIgAO5Hd/01QAAEwP3orr8GCIAAuB/d9dcAARAA96O7/hogAALgfnTXXwMEQADcj+76a4AACID70V1/DRAAAXA/uuuvAQIgAO5Hd/01QAAEwP3orr8GCIAAuB/d9dcAAyIA7kd3/TXAgAiA+9Fdfw0wIALgfnTXXwMMiAC4H9311wADIgDuR3f9NcCACID70V1/DTAgAuB+dNdfAwyIALgf3fXXAAMiAO5Hd/01wIAIgPvRXX8NMCAC4H50118DDIgAuB/d9dcAAyIA7kd3/TXAgAiA+9Fdfw0wIALgfnTXXwMMiAC4H9311wADIgDuR3f9NcCACID70V1/DTAgAuB+dNdfAwyIALgf3fXXAAMiAO5n/TUAAyIA7mf9NQADIgDuZ/01AAMiAO5n/TUAAyIA7mf9NQADIgDuZ/01AAMiAAJg/TUAAyIAAmD9NQADIgACYP01AAMiAAJg/TUAAyIAAmD9NQADIgACYP01AAFwP6y/BgiAALgf1l8DBEAA3A/rrwECIADuh/XXAAEQAPfD+muAAAiA+2H9NcCACID78eqivXjHZ9IAAyIA7mf9BUADDIgAuJ/1FwANMCAC4H7WXwA0wIAIgPv5qq8AaIABEQD3q37PjwBogAERAPeLfsenAGiAAREA94t+v78AaIABEQD3i/60lwBogAERAPeL/qyvAGiAAREA94t+0oMAaIABEQD3i37OjwBogAERAPcrrr8AaIABEQD3i66/AGiAAREA94uuvwBogAERAPeLrr8AaIABEQD3i66/AGiAAREA94uuvwBogAERAPeLrv83B8DvksSACIAAPGX9v/9vABqAAREAAXjE+t/yT0AagAERAH8G7l//u74GoAEIgPtx/x75Oq0GGBABcL/i+t/7XUAaIAAC4H7WPxoADRAAAXA/698NgAYIgAC4n/XvBkADBEAA3M/6C4AGCIAAuJ/1730UhAYIgAC4n/XvfhaQBgiAALif9e9+GJwGCIAAuJ/1FwANEAABcD/rH/s4aA0QAAFwP+svABogAALgftY/9gthBKDQAAFwP+svAAIQbYAAuJ/1PzsA1yXE+o9vgAC4n/WfEIArGmD6xzdAANzP+g8JgAZogAERgHoAThyXjRstABpgQAQgGoBDl+WxAdCA2Q0QAPez/qMC4C8BGmBABCAXgKM3ZftAa4AGGBABqATg9EG5Yp0FQAMMiADMD8CANREADTAgAuB+xfW/KAAaoAEGRAAm32/MjgiABhgQAXC/4vpfF4CNDTD0IxsgAAJg/QVAAKINEAABsP6TA6ABGmBABGDO/UZuhwBogAERAPcrrr8AaIABEQD3i67/1QHY1QDjPq8BAiAA1l8ABCDaAAEQAOsvAAIQbYAACID1FwANiDZAAATA+guAAEQbIAACYP3nB8C/AmmAAAjASfdLbYQAaIABEQD3K66/AGiAAREA94uuvwBogAERAPeLrr8AaIABEQD38zcAAbD+BkQAfA1AAATA+hsQAfBdQAIgANbfgAiAnwMQAAGw/gZEAPwksAD4SWDrb0AEwGcBCYAAWH8DIgA+DVQA/PuP9TcgAuD3AQiAAFh/AyIAfiOYAAiA9TcgAuB3AvudwAJg/QVAAI69nwAIgPU3IALQvZ8ACID1NyAC0L2fAHxxl62/9TcgAjDwfgIgANbfgAhA934C8P9p3rX+AjBy/Q2IACwNEAABaK6/ARGApQFTA2D9rb8BEYD5ARjQAAGw/gZEANwv2oDt67xx/QVg6vobEAFYGjAvANbf+hsQAcgF4NwGbBzovesvAIPX34AIwNIAAbD+zfU3IAKwNGBSAPznv/U3IAJQD8BxDdiy0dbf+hsQARCA8xrw+kxvX38BGL/+BkQAlgacHoCL2P3x629ABGBpgAAIQHP9DYgALA0QAOvfXH8DIgBLAwRAAJrrb0AEYGmAAFj/5vobEAFYGiAAAtBcfwMiAEsDBMD6N9ffgAjA0gABsP7N9TcgArA0QACsf3P9DYgALA0QAAHI/ikQAPfTAAGw/gIgAO6nAckAWH8BEAD304BiAKy/AAiA+2lAMQDWXwAEwP0oBsD6IwDux/0NsP7W34AIgPtFG2D9rb8BEQD3izbA+lt/AyIA7hdtwAN/Icy80vg/tgERAAF4YgMEwPobEAFwv2gDBMD6GxABcL9oAwTA+hsQAXC/aAMEwPobEAFwv2gDBMD6GxABcL9oAwTA+hsQAXC/aAMEwPobEAFwv2gDBMD6GxABcL9oAwTA+hsQAXC/aAMEwPobEAFwv2gDBMD6GxABcL9oAwTA+hsQAXC/aAMEwPobEAFwv2gDBMD6GxABcL9oAwTA+hsQAXC/aAMEwPobEAFwv2gDBMD6GxABcD9fD8D6GxABcD8NwPobEAFwPw3A+hsQAXA/DbD+GBABcD8NsP4YEAEQAA2w/hgQARAADbD+GBABEAANsP4YEAEQAA2w/hgQARAADbD+GBABEAANsP4CIADuhwZYfwEQAPdDA6y/AAiA+6EB1l8ABMD90ADrLwAC4H5ogPUXAAFwPzTA+hsQAXA/NMD6GxABcD80wPobEAFwPzTA+hsQAXA/NMD6GxABcD/qDXBuAyIA7kexAQ5tQATA/Sg2wIkNiAC4H8UGOK4BEQD3o9gAZzUgAuB+FBvgoAZEANyPYgOc0oAIgPtRbIAjGhABcD+KDXA+AyIA7kexAQ5nQATA/Sg2wMkMiAC4H8UGOJYBEQD3o9gAZzIgAuB+FBvgQAZEANyPYgOcxoAIgPtRbICjGBABcD+KDXAOAyIA7kexAQ5hQATA/Sg2wAkMiAC4H8UGeHwDIgDuR7EBnl0ABMD9KDbAgwuAALgfxQZ4agEQAPej2ACPLAAC4H4UG+B5BUAA3I9iAzysAAiA+1FsgCcVAAFwP4oN8JgCIADuR7EBnlEABMD9KDbAAwqAALgfxQZ4OgEQAPej2ACPJgAC4H4UG+C5BEAA3I9iAzyUAAiA+1FsgCcSAAFwP4oN8DgCIADuR7EBnkUABMD9KDbAgwiAALgfxQZ4CgEQAPej2ACPIAAC4H6AAAiA+wECIADuBwiAALgfIAAC4H6AAAiA+wEGRADcDzAgAuB+gAERAPcDDIgAuB9gQATA/QADIgDuBxgQAXA/wIAIgPsBBkQA3A8wIALgfoABEQD3AwyIAAgAYEAEQAAAAyIAAgAYEAEQAMCACIAAAAZEAAQABEAA3A8QAAFwP0AABMD9AAEQAPcDBEAA3A8QAAFwP8CACID7AQZEANwPMCAC4H6AAREA9wMMiAC4H2BABMD9AAMiAO4HGBABcD/AgAiA+wEGRADcDzAgAuB+gAERAAEADIgACABgQARAAAADIgACABgQARAAwIAIgAAABkQA/BkAARAA9wMEQABC9wMQAAEAEAABABAAAQAQAAEAEAABABAAAQAEQAAEABAAARAAQAAEQAAAARAAAQAEQAAEABAAARAAQAAEQAAAARAAAQAEQAAEABAAARAAQAAEQAAAARAAAAEQAAABEAAAAZgdAAAEAAABAEAAABAAAAQAQAA8AYAAACAAAAgAAAIAgAAAIAAACAAAAgCAAAAgAAAIAAACAIAAACAAAAgAAAIAgAAAIAAACAAAAgCAAAAgAAAIAIAAACAAAAgAAAIAgAAAIAAACAAAAgCAAAAgAAAIAAACAIAAACAAAAgAAAIAgAAAIAAACAAAAgCAAAAgAAAIAIAAeAUAAQBAAAAQAAAEAAABAEAAABAAAAQAAAEAQAAAeIgP6h/eVsguHIQAAAAASUVORK5CYII=%22, %22sizes%22: %22512x512%22, %22type%22: %22image/png%22, %22purpose%22: %22any maskable%22}]}">
+<link rel="apple-touch-icon" sizes="192x192" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAADX0lEQVR42u3du1HsQBRFUWLAxMQnwwmPMPBJAwN/oEZX3eeMVtUO4N2nVYM+rdbL7eNVergX/wUCSAAJIAEkASSABJAAkgASQAJIAEkACSABJIAkgASQABJAAkgCSLWAvr8+VRRAAkgAAQQQQAABJIAEkACaBuRW294AEkACCCCAAAIIIAEkgAACCCCAABJAAggggAACCCABJIAAAggggAASQAm9vwEE0AE9vwEE0ON6qg0BFKGn1xBAKXpKDQEUpKfREEBZeuoMARSnp8sQQIl6igwBFKqnxRBAuXoqDAEUrSffEEDpesINAVSgJ9kQQB16Yg0BVKMn0xBATXoCDQFUpifNEEB9eqIMAVSpJ8cQQK16QgwBVKwnwRBA3Xq2GwJoXs/4ru/JhgCa/+3ZAmiXIYDm/3LtArTFEEDz5z0bAa03BND8WfNeQIsNATR/zbUd0EpDAM1fsScAWmYIoPn7PWfLiDIE0PzdwgW/LjmGAJq/17zmL1SIIYDmn1QsO8tJMATQ/HOulWfK2w0BNP+UNBPQSYYAmn/Gvvhyfa8hgOZXaNzxsR3QuCGA5tf33PfxZIYAml8dlg9o0BBA82sL/8SRAGjKEEDzK1P/g+NpDAE0f1SKAB03dHVAZxySLkAHDV0a0EnHow7QEUPXBXTewfinjChADxu6KKBTj0QpoMcM+QUCyC+QcyDnQK7CXIW5D+Q+kDvR7kQD5FmYZ2Gexnsabz2Q9UBWJFqRCJA10dZEeyvDWxneC/NemDdTvZkKkHfjAbI7h9057A9kfyA7lNmhDCB7JAJkl1a7tNon2j7RlwJ0s1M9QKca8q0MgA4Z8rUegCLeL/O9sJsvFvpiIUDRhrbPDlCxoYTBAWo1FDI1QJWGckYGqM9Q1LwAlRlKGxagJkOBkwJUYyhzTIA6DMXOCFCBoeQBAUo3FD4dQNGG8kcDKNdQxVwAhRpqGQqgRENFEwEUZ6hrHICyDNXNAlCQocZBAEoxVDoFQBGGekcAaL+h6n8/QAJIAAEEEEAAASSABBBAAAEEEEACSAABBBBAAAEkgAQQQAABBBBAeg5AygwgASSAAAIIIIAAEkACSABJAAkgASSAJIAEkAASQBJAAkgACSAJIAEkgASQAJIAEkACSABJAAkgRfcDJXy3UomSw6MAAAAASUVORK5CYII=">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Crea tu ficha">
+<meta name="theme-color" content="#7c2d12">
+<title>Crea tu ficha</title>
+<style>
+  :root {
+    --desk: #171411;
+    --parchment: #e7dcc4;
+    --parchment-2: #d8c8a6;
+    --parchment-3: #cbb68c;
+    --ink: #221a12;
+    --ink-muted: #5e4f3d;
+    --border: #9f8a67;
+    --accent: #7c2d12;
+    --danger: #991b1b;
+    --crit: #15803d;
+    --roll-bg: #231e18;
+    --blue: #1d4ed8;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    background: radial-gradient(circle at top, #241f1a 0%, var(--desk) 100%);
+    color: var(--ink);
+    padding: 12px 10px 48px;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  input, textarea, select {
+    -webkit-user-select: text;
+    user-select: text;
+    background: #fbf6eb;
+    color: var(--ink);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 6px 8px;
+    font-size: 13px;
+    font-family: inherit;
+    width: 100%;
+  }
+  input::placeholder, textarea::placeholder { color: #8c7a62; font-style: italic; }
+  .ui-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  .sheet-page {
+    max-width: 520px;
+    margin: 0 auto;
+    background: radial-gradient(ellipse at center, #efe5cf 0%, var(--parchment) 75%, #d6c39c 100%);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    box-shadow: 0 14px 40px rgba(0,0,0,0.65), inset 0 0 28px rgba(120, 92, 52, 0.25);
+  }
+  .topbar {
+    display: flex; justify-content: space-between; align-items: center; gap: 6px;
+    margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1.5px solid var(--border);
+  }
+  .top-actions { display: flex; gap: 5px; flex-wrap: wrap; }
+  .btn-pill {
+    background: var(--parchment-2); color: var(--ink); border: 1px solid var(--border);
+    padding: 6px 11px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .btn-pill.active { background: var(--ink); color: var(--parchment); }
+  .btn-pill.accent { background: var(--accent); color: #fdf6e9; border-color: #5c1f0a; }
+  .header-box { margin-bottom: 12px; }
+  .char-name { font-size: 24px; font-weight: 800; margin: 0 0 2px 0; letter-spacing: -0.3px; }
+  .char-sub { font-size: 13px; color: var(--ink-muted); line-height: 1.35; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 10px; }
+  .stat-tile {
+    background: rgba(255,250,240,0.45); border: 1px solid var(--border); border-radius: 10px;
+    padding: 10px 6px; text-align: center; position: relative;
+  }
+  .stat-tile.rollable { cursor: pointer; background: rgba(255,250,240,0.7); }
+  .stat-tile.rollable:active { background: var(--parchment-3); transform: scale(0.97); }
+  .stat-val { font-size: 19px; font-weight: 800; margin-bottom: 3px; }
+  .stat-lbl { font-size: 10px; color: var(--ink-muted); text-transform: uppercase; font-weight: 700; }
+  .dice-badge {
+    position: absolute; top: 4px; right: 5px; font-size: 9px; color: var(--accent);
+    border: 1px solid var(--border); border-radius: 4px; padding: 0 3px; font-weight: 700;
+  }
+  .panel {
+    background: rgba(255,250,240,0.42); border: 1px solid var(--border); border-radius: 12px;
+    padding: 12px; margin-bottom: 12px;
+  }
+  .hp-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .circle-btn {
+    width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border);
+    background: var(--parchment-2); color: var(--ink); font-size: 20px; font-weight: 700; cursor: pointer;
+  }
+  .hp-center { text-align: center; }
+  .hp-title { font-size: 10px; color: var(--ink-muted); text-transform: uppercase; font-weight: 700; }
+  .hp-nums { font-size: 26px; font-weight: 800; }
+  .hp-nums span { font-size: 16px; color: var(--ink-muted); }
+  .hp-bar-bg { width: 100%; height: 6px; background: var(--parchment-3); border-radius: 4px; overflow: hidden; margin-bottom: 10px; }
+  .hp-bar-fill { height: 100%; background: var(--danger); transition: width 0.2s; }
+  .res-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin-bottom: 10px; }
+  .res-tile { background: var(--parchment-2); border: 1px solid var(--border); border-radius: 10px; padding: 9px 10px; cursor: pointer; }
+  .res-name { font-size: 10px; color: var(--ink-muted); text-transform: uppercase; font-weight: 700; margin-bottom: 6px; }
+  .dots { display: flex; gap: 5px; flex-wrap: wrap; }
+  .dot { width: 13px; height: 13px; border-radius: 50%; border: 1.5px solid var(--ink); background: transparent; }
+  .dot.filled { background: var(--accent); border-color: var(--accent); }
+  .res-num-row { display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 700; }
+  .rest-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .rest-btn {
+    background: var(--parchment-2); color: var(--ink); border: 1px solid var(--border);
+    padding: 9px; border-radius: 9px; font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .tabs {
+    display: flex; gap: 4px; background: var(--parchment-2); padding: 4px;
+    border-radius: 10px; margin-bottom: 12px; overflow-x: auto; border: 1px solid var(--border);
+  }
+  .tab {
+    flex: 1; text-align: center; padding: 7px 9px; border-radius: 7px;
+    font-size: 12px; font-weight: 700; color: var(--ink-muted); cursor: pointer; white-space: nowrap;
+  }
+  .tab.active { background: var(--ink); color: var(--parchment); }
+  .attr-tile { background: rgba(255,250,240,0.55); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; text-align: center; }
+  .attr-top { padding: 9px 6px 7px; cursor: pointer; }
+  .attr-name { font-size: 10px; color: var(--ink-muted); font-weight: 700; text-transform: uppercase; }
+  .attr-mod { font-size: 21px; font-weight: 800; margin: 2px 0; }
+  .attr-score { display: inline-block; background: var(--parchment-2); color: var(--ink); font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 6px; border: 1px solid var(--border); }
+  .attr-save { border-top: 1px solid var(--border); padding: 6px 4px; font-size: 12px; font-weight: 700; cursor: pointer; background: rgba(216,200,166,0.45); }
+  .skill-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+  .skill-btn {
+    background: rgba(255,250,240,0.55); border: 1px solid var(--border); border-radius: 9px;
+    padding: 9px 10px; display: flex; justify-content: space-between; align-items: center;
+    cursor: pointer; font-size: 13px; font-weight: 700;
+  }
+  .skill-left { display: flex; align-items: center; gap: 6px; overflow: hidden; }
+  .skill-left span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .prof-mark { font-size: 13px; width: 15px; text-align: center; color: var(--accent); flex-shrink: 0; font-weight: 900; }
+  .comp-box {
+    margin-top: 10px; padding-top: 10px; border-top: 1.5px dashed var(--border);
+    font-size: 12px; line-height: 1.5;
+  }
+  .comp-row { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 4px; }
+  .comp-lbl { color: var(--ink-muted); font-weight: 700; }
+  .comp-val { text-align: right; font-weight: 700; }
+  .weapon-card {
+    background: rgba(255,250,240,0.55); border: 1px solid var(--border); border-radius: 10px;
+    padding: 10px 12px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  }
+  .weapon-info { flex: 1; min-width: 0; }
+  .weapon-name { font-size: 15px; font-weight: 800; margin-bottom: 2px; }
+  .weapon-note { font-size: 12px; color: var(--ink-muted); }
+  .weapon-btns { display: flex; gap: 6px; flex-shrink: 0; }
+  .roll-box { background: var(--parchment-2); border: 1px solid var(--border); border-radius: 8px; padding: 6px 9px; text-align: center; cursor: pointer; min-width: 64px; }
+  .roll-box-lbl { font-size: 9px; color: var(--ink-muted); text-transform: uppercase; font-weight: 700; }
+  .roll-box-val { font-size: 13px; font-weight: 800; margin-top: 2px; }
+  .inv-item {
+    background: rgba(255,250,240,0.55); border: 1px solid var(--border); border-radius: 10px;
+    padding: 9px 11px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  }
+  .qty-ctrl { display: flex; align-items: center; gap: 7px; }
+  .mini-btn { width: 28px; height: 28px; border-radius: 7px; border: 1px solid var(--border); background: var(--parchment-2); color: var(--ink); font-weight: 800; font-size: 15px; cursor: pointer; }
+  .edit-row { display: flex; gap: 6px; margin-bottom: 7px; align-items: center; }
+  .btn-add { width: 100%; padding: 9px; border-radius: 9px; border: 1.5px dashed var(--border); background: rgba(255,250,240,0.3); color: var(--ink-muted); font-weight: 700; cursor: pointer; margin-top: 4px; }
+  .btn-del { background: rgba(153,27,27,0.15); color: var(--danger); border: 1px solid rgba(153,27,27,0.35); border-radius: 7px; padding: 5px 8px; font-weight: 700; cursor: pointer; }
+  .section-hdr { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--ink-muted); font-weight: 700; text-transform: uppercase; margin: 10px 0 7px; }
+  .hub-card {
+    background: rgba(255,250,240,0.65); border: 1.5px solid var(--border); border-radius: 12px;
+    padding: 13px; margin-bottom: 10px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  }
+  .hub-card:active { background: var(--parchment-2); }
+  .empty-hub {
+    text-align: center; padding: 26px 14px; border: 1.5px dashed var(--border);
+    border-radius: 12px; background: rgba(255,250,240,0.35); margin-bottom: 12px;
+  }
+  .modal-bg { position: fixed; inset: 0; background: rgba(10,8,6,0.82); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 60; }
+  .modal-bg.open { display: flex; }
+  .modal { background: var(--parchment); color: var(--ink); border: 2px solid var(--border); border-radius: 14px; padding: 16px; width: 100%; max-width: 420px; max-height: 88vh; overflow-y: auto; }
+  .roll-card {
+    background: var(--roll-bg); border: 1.5px solid #594a36; border-radius: 18px;
+    padding: 16px; width: 100%; max-width: 390px; color: #f4efe6;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+  }
+  .rc-hdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .rc-title { font-size: 12px; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase; color: #e8dcc8; }
+  .rc-right { display: flex; align-items: center; gap: 10px; font-size: 13px; color: #b8a890; }
+  .rc-share { background: none; border: none; color: #f4efe6; font-size: 16px; cursor: pointer; padding: 2px 4px; }
+  .rc-sheet { background: #f2e8d5; color: #1f1912; border: 1px solid #b59f79; border-radius: 12px; padding: 14px 16px; }
+  .rc-main { display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+  .rc-total-lbl { font-size: 10px; font-weight: 800; letter-spacing: 0.7px; color: #5e4f3d; }
+  .rc-total-num { font-size: 46px; font-weight: 900; line-height: 1; margin-top: 2px; }
+  .rc-crit-tag { font-size: 10px; font-weight: 900; padding: 2px 6px; border-radius: 5px; display: inline-block; margin-top: 4px; }
+  .rc-breakdown { flex: 1; font-size: 12px; font-weight: 800; }
+  .rc-line { display: flex; align-items: baseline; gap: 6px; margin-bottom: 4px; }
+  .rc-line-lbl { text-transform: uppercase; color: #4a3d2f; font-size: 11px; flex-shrink: 0; }
+  .rc-dots { flex: 1; border-bottom: 1.5px dotted #8c7858; transform: translateY(-3px); }
+  .rc-line-val { flex-shrink: 0; font-size: 12px; color: #1f1912; }
+  .rc-divider { height: 1px; background: #c5b291; margin: 12px 0 8px; }
+  .rc-formula { font-size: 13px; font-weight: 700; color: #362c21; }
+  .rc-trait { text-align: center; margin: 11px 0 4px; font-size: 13px; font-weight: 700; color: #dfd2bc; }
+  .rc-dice-strip {
+    background: #17130f; border: 1px solid #3c3124; border-radius: 11px; padding: 10px 12px; margin-top: 12px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .rc-dice-left { display: flex; align-items: center; gap: 10px; }
+  .rc-d20-badge {
+    min-width: 34px; height: 34px; padding: 0 7px; border-radius: 8px;
+    background: #f2e8d5; color: #1f1912; font-weight: 900; font-size: 12px;
+    display: inline-flex; align-items: center; justify-content: center;
+    border: 1px solid #8c7858;
+  }
+  .rc-raw-badge { background: var(--blue); color: #fff; font-weight: 800; font-size: 14px; padding: 5px 10px; border-radius: 8px; }
+  .rc-raw-total { font-size: 15px; font-weight: 800; color: #e8dcc8; }
+  .rc-dmg-btn {
+    width: 100%; margin-top: 10px; background: #f2e8d5; color: #1f1912; border: none;
+    border-radius: 10px; padding: 11px; font-size: 14px; font-weight: 800; cursor: pointer;
+  }
+  .rc-footer { display: grid; grid-template-columns: 48px 1fr; gap: 8px; margin-top: 10px; }
+  .rc-icon-btn { background: #332a20; color: #f2e8d5; border: 1px solid #524333; border-radius: 10px; font-size: 17px; cursor: pointer; }
+  .rc-done-btn { background: #f2e8d5; color: #1f1912; border: none; border-radius: 10px; font-size: 14px; font-weight: 800; cursor: pointer; padding: 10px; }
+
+  .notice-card {
+    background: radial-gradient(ellipse at center, #efe5cf 0%, var(--parchment) 78%, #d6c39c 100%);
+    color: var(--ink);
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 18px 16px;
+    width: 100%;
+    max-width: 390px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.78), inset 0 0 24px rgba(120, 92, 52, 0.22);
+  }
+  .notice-title {
+    font-size: 17px;
+    font-weight: 900;
+    margin: 0 0 8px 0;
+    color: var(--ink);
+  }
+  .notice-body {
+    background: rgba(255,250,240,0.55);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 12px;
+    font-size: 13px;
+    line-height: 1.5;
+    white-space: pre-line;
+    margin-bottom: 14px;
+  }
+</style>
+</head>
+<body>
+<div class="sheet-page" id="app"><div style="font-weight:800;font-size:18px;margin-bottom:6px">Crea tu ficha</div><div style="font-size:13px;color:#5e4f3d">Cargando interfaz...</div><div id="bootDiag" style="margin-top:8px;font-size:12px;color:#991b1b;font-family:sans-serif;white-space:pre-line"></div></div>
+<div class="modal-bg ui-sans" id="rollModal" onclick="if(event.target===this)closeRoll()">
+  <div class="roll-card" id="rollCard"></div>
+</div>
+<div class="modal-bg" id="noticeModal" onclick="if(event.target===this)closeNoticeModal()">
+  <div class="notice-card" id="noticeModalBox"></div>
+</div>
+<div class="modal-bg" id="subModal" onclick="if(event.target===this)closeSubModal()">
+  <div class="modal" id="subModalBox"></div>
+</div>
+<script>
+window.onerror = function(msg, src, line) {
+  var d = document.getElementById("bootDiag");
+  if (d) d.textContent = "Error al iniciar: " + (msg || "Error de script") + (line ? " (línea " + line + ")" : "");
+  return false;
+};
+</script>
+<script>
+var STORAGE_KEY = "codice_dnd_sheets_v3";
+var memoryFallbackStore = null;
+var deferredInstallPrompt = null;
+
+function blankSheet(name) {
+  var finalName = name || "Personaje Nuevo";
+  return {
+    id: "sheet_" + new Date().getTime() + "_" + Math.floor(Math.random() * 1000),
+    name: finalName, level: 1, subtitle: "", notes: "", conMod: 0,
+    topStats: [
+      { id: "t1", label: "CA", val: "", roll: "" },
+      { id: "t2", label: "Iniciativa", val: "", roll: "" },
+      { id: "t3", label: "Velocidad", val: "", roll: "" }
+    ],
+    hpCur: 0, hpMax: 0, hitDiceCur: 1, hitDiceMax: 1, hitDiceType: "d8",
+    levelUpRule: { hpMode: "avg", addHitDice: 1, resourceId: "", resourceAdd: 0, note: "" },
+    resources: [],
+    attrs: [
+      { id: "str", name: "Fuerza", score: 10, mod: 0, save: 0, prof: false },
+      { id: "dex", name: "Destreza", score: 10, mod: 0, save: 0, prof: false },
+      { id: "con", name: "Constitución", score: 10, mod: 0, save: 0, prof: false },
+      { id: "int", name: "Inteligencia", score: 10, mod: 0, save: 0, prof: false },
+      { id: "wis", name: "Sabiduría", score: 10, mod: 0, save: 0, prof: false },
+      { id: "cha", name: "Carisma", score: 10, mod: 0, save: 0, prof: false }
+    ],
+    skills: [], proficiencies: { languages: "", tools: "", extra: "" },
+    weapons: [], spells: [], inventory: [],
+    freeDice: ["1d4", "1d6", "1d8", "1d10", "1d12", "1d20", "1d100"]
+  };
+}
+
+var state = {
+  view: "hub", sheets: [], activeId: null, tab: "attrs",
+  editMode: false, skillFilter: "", lastRoll: null, diceBuilder: "", undoSnapshot: null
+};
+
+function cloneData(obj) {
+  return JSON.parse(JSON.stringify(obj));
+}
+
+function loadState() {
+  try {
+    var raw = window.localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      var p = JSON.parse(raw);
+      if (p && p.sheets && p.sheets.length !== undefined && typeof p.sheets.map === "function") {
+        state.sheets = p.sheets;
+        state.activeId = p.activeId || (p.sheets[0] ? p.sheets[0].id : null);
+        return;
+      }
+    }
+  } catch (e) {}
+  if (memoryFallbackStore && memoryFallbackStore.sheets && typeof memoryFallbackStore.sheets.map === "function") {
+    state.sheets = memoryFallbackStore.sheets;
+    state.activeId = memoryFallbackStore.activeId || (state.sheets[0] ? state.sheets[0].id : null);
+    return;
+  }
+  state.sheets = [];
+  state.activeId = null;
+}
+
+function saveState() {
+  var payload = { sheets: state.sheets, activeId: state.activeId };
+  try {
+    memoryFallbackStore = cloneData(payload);
+  } catch (e) {}
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+  } catch (e) {}
+}
+
+function getSheet() {
+  var i;
+  for (i = 0; i < state.sheets.length; i++) {
+    if (state.sheets[i].id === state.activeId) return state.sheets[i];
+  }
+  return state.sheets[0] || null;
+}
+
+function findSheetIndex(id) {
+  var i;
+  for (i = 0; i < state.sheets.length; i++) {
+    if (state.sheets[i].id === id) return i;
+  }
+  return -1;
+}
+
+function fmtSign(n) {
+  var num = Number(n) || 0;
+  return (num >= 0 ? "+" : "") + num;
+}
+
+function calcMod5e(score) {
+  return Math.floor(((Number(score) || 10) - 10) / 2);
+}
+
+function saveUndoSnapshot() {
+  var s = getSheet();
+  if (s) state.undoSnapshot = cloneData(s);
+}
+
+function undoLastChange() {
+  if (!state.undoSnapshot) return;
+  var idx = findSheetIndex(state.undoSnapshot.id);
+  if (idx !== -1) {
+    state.sheets[idx] = state.undoSnapshot;
+    state.undoSnapshot = null;
+    saveState();
+    render();
+  }
+}
+
+function evalFormula(formula) {
+  var clean = String(formula || "").replace(/\s+/g, "").toLowerCase();
+  var regex = /([+-]?)(\d*)d(\d+)|([+-]?\d+)/g;
+  var match, total = 0, lines = [], rawDice = [], dieSides = 20;
+  while ((match = regex.exec(clean)) !== null) {
+    if (match[3]) {
+      var sign = match[1] === "-" ? -1 : 1;
+      var count = parseInt(match[2] || "1", 10);
+      var sides = parseInt(match[3], 10);
+      dieSides = sides;
+      var sum = 0, i;
+      for (i = 0; i < count; i++) {
+        var r = Math.floor(Math.random() * sides) + 1;
+        rawDice.push(r);
+        sum += sign * r;
+      }
+      total += sum;
+      lines.push({ lbl: "DADOS", val: String(sum) });
+    } else if (match[4]) {
+      var val = parseInt(match[4], 10);
+      total += val;
+      lines.push({ lbl: "MOD", val: fmtSign(val) });
+    }
+  }
+  return { ok: lines.length > 0, total: total, lines: lines, rawDice: rawDice, dieSides: dieSides };
+}
+
+function openRoll(opts) {
+  if (state.editMode) return;
+  var clean = String(opts.formula || "").replace(/\s+/g, "").toLowerCase();
+  var regex = /([+-]?)(\d*)d(\d+)|([+-]?\d+)/g;
+  var match, total = 0, lines = [], rawDice = [], dieSides = 20, isAttack = !!opts.isAttack;
+  while ((match = regex.exec(clean)) !== null) {
+    if (match[3]) {
+      var sign = match[1] === "-" ? -1 : 1;
+      var count = parseInt(match[2] || "1", 10);
+      var sides = parseInt(match[3], 10);
+      dieSides = sides;
+      var sum = 0, i;
+      for (i = 0; i < count; i++) {
+        var r = Math.floor(Math.random() * sides) + 1;
+        rawDice.push(r);
+        sum += sign * r;
+      }
+      total += sum;
+      if (isAttack && sides === 20 && count === 1 && opts.statLbl) {
+        lines.push({ lbl: "D20", val: String(rawDice[0]) });
+        lines.push({ lbl: opts.statLbl, val: fmtSign(opts.modVal !== undefined ? opts.modVal : 0) });
+        if (opts.profVal) lines.push({ lbl: "COMP.", val: fmtSign(opts.profVal) });
+      } else {
+        lines.push({ lbl: isAttack ? "D20" : "DADOS", val: String(sum) });
+      }
+    } else if (match[4]) {
+      var val = parseInt(match[4], 10);
+      total += val;
+      if (!isAttack) lines.push({ lbl: "MOD", val: fmtSign(val) });
+    }
+  }
+  if (!lines.length) return;
+  state.lastRoll = {
+    title: opts.title,
+    formula: opts.formula,
+    isAttack: opts.isAttack,
+    statLbl: opts.statLbl,
+    modVal: opts.modVal,
+    profVal: opts.profVal,
+    trait: opts.trait,
+    dmgFormula: opts.dmgFormula,
+    dmgTitle: opts.dmgTitle,
+    total: total,
+    lines: lines,
+    rawDice: rawDice,
+    dieSides: dieSides
+  };
+  renderRollCard();
+  document.getElementById("rollModal").className = "modal-bg ui-sans open";
+}
+
+function renderRollCard() {
+  var r = state.lastRoll;
+  if (!r) return;
+  var s = getSheet();
+  var diceSum = 0, i;
+  for (i = 0; i < r.rawDice.length; i++) diceSum += r.rawDice[i];
+  var shapeHtml = `<div class="rc-d20-badge">d${r.dieSides}</div>`;
+  var isD20Single = r.dieSides === 20 && r.rawDice.length === 1;
+  var critHtml = isD20Single && r.rawDice[0] === 20
+    ? `<div class="rc-crit-tag" style="background:rgba(21,128,61,0.18);color:var(--crit)">★ CRÍTICO (20)</div>`
+    : (isD20Single && r.rawDice[0] === 1 ? `<div class="rc-crit-tag" style="background:rgba(153,27,27,0.18);color:var(--danger)">✕ PIFIA (1)</div>` : "");
+  var linesHtml = "";
+  for (i = 0; i < r.lines.length; i++) {
+    linesHtml += `<div class="rc-line"><span class="rc-line-lbl">${esc(r.lines[i].lbl)}</span><span class="rc-dots"></span><span class="rc-line-val">${esc(r.lines[i].val)}</span></div>`;
+  }
+  document.getElementById("rollCard").innerHTML = `
+    <div class="rc-hdr"><div class="rc-title">${esc(r.title)}</div><div class="rc-right"><span>${esc(s ? s.name : "")}</span><button class="rc-share" onclick="copyRollText()">⇪</button></div></div>
+    <div class="rc-sheet"><div class="rc-main"><div><div class="rc-total-lbl">TOTAL</div><div class="rc-total-num">${r.total}</div>${critHtml}</div><div class="rc-breakdown">${linesHtml}</div></div><div class="rc-divider"></div><div class="rc-formula">${esc(r.formula)}</div></div>
+    ${r.trait ? `<div class="rc-trait">${esc(r.trait)} ⓘ</div>` : ""}
+    <div class="rc-dice-strip"><div class="rc-dice-left">${shapeHtml}<div class="rc-raw-badge">${r.rawDice.join(" + ")}</div></div><div class="rc-raw-total">${diceSum}</div></div>
+    ${r.dmgFormula ? `<button class="rc-dmg-btn" onclick="triggerSecondaryDamage()">→ ${esc(r.dmgTitle || ("Daño de " + r.title))}</button>` : ""}
+    <div class="rc-footer"><button class="rc-icon-btn" title="Repetir tirada" onclick="openRoll(state.lastRoll)">↻</button><button class="rc-done-btn" onclick="closeRoll()">Listo</button></div>
+  `;
+}
+
+function triggerSecondaryDamage() {
+  var r = state.lastRoll;
+  if (!r || !r.dmgFormula) return;
+  openRoll({ title: (r.dmgTitle || ("DAÑO DE " + r.title)).toUpperCase(), formula: r.dmgFormula, trait: r.trait || "" });
+}
+
+function appendDieToBuilder(dieFormula) {
+  var m = String(dieFormula || "1d6").replace(/^\s+|\s+$/g, "").toLowerCase().match(/^(\d*)d(\d+)$/);
+  if (!m) {
+    state.diceBuilder = state.diceBuilder ? (state.diceBuilder + " + " + dieFormula) : dieFormula;
+    render();
+    return;
+  }
+  var addCount = parseInt(m[1] || "1", 10);
+  var sides = m[2];
+  var cur = String(state.diceBuilder || "").replace(/^\s+|\s+$/g, "");
+  if (!cur) {
+    state.diceBuilder = addCount + "d" + sides;
+  } else {
+    var re = new RegExp("(?:^|\\s*\\+\\s*)(\\d*)d" + sides + "(?=\\s*\\+|$)", "i");
+    var found = cur.match(re);
+    if (found) {
+      state.diceBuilder = cur.replace(re, function(match) {
+        var prefix = match.replace(/^\s+|\s+$/g, "").indexOf("+") === 0 ? " + " : "";
+        return prefix + (parseInt(found[1] || "1", 10) + addCount) + "d" + sides;
+      });
+    } else {
+      state.diceBuilder = cur + " + " + addCount + "d" + sides;
+    }
+  }
+  render();
+}
+
+function addModToBuilder(delta) {
+  var cur = String(state.diceBuilder || "").replace(/^\s+|\s+$/g, "");
+  var modRe = /([+-]\s*\d+)$/;
+  var m = cur.match(modRe);
+  if (m) {
+    var next = parseInt(m[1].replace(/\s+/g, ""), 10) + delta;
+    state.diceBuilder = cur.replace(modRe, next === 0 ? "" : (next > 0 ? (" + " + next) : (" - " + Math.abs(next)))).replace(/^\s+|\s+$/g, "");
+  } else if (delta !== 0) {
+    state.diceBuilder = (cur || "1d20") + (delta > 0 ? (" + " + delta) : (" - " + Math.abs(delta)));
+  }
+  render();
+}
+
+function copyRollText() {
+  var r = state.lastRoll;
+  if (r && navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(r.title + ": Total " + r.total).catch(function() {});
+  }
+}
+
+function closeRoll() { document.getElementById("rollModal").className = "modal-bg ui-sans"; }
+
+function showParchmentNotice(title, message) {
+  document.getElementById("noticeModalBox").innerHTML = `
+    <div class="notice-title">${esc(title)}</div>
+    <div class="notice-body">${esc(message)}</div>
+    <button class="btn-pill accent" style="width:100%;padding:10px;font-size:13px" onclick="closeNoticeModal()">Aceptar</button>
+  `;
+  document.getElementById("noticeModal").className = "modal-bg open";
+}
+
+function closeNoticeModal() {
+  document.getElementById("noticeModal").className = "modal-bg";
+}
+
+function closeSubModal() { document.getElementById("subModal").className = "modal-bg"; }
+
+function openShortRest() {
+  var s = getSheet();
+  var maxSpend = Math.max(0, Number(s.hitDiceCur) || 0);
+  var recList = [], i;
+  for (i = 0; i < s.resources.length; i++) {
+    if ((Number(s.resources[i].shortAmount) || 0) > 0) recList.push(s.resources[i]);
+  }
+  var recHtml = recList.length
+    ? recList.map(function(r) { return `<div class="char-sub">• ${esc(r.name || "Recurso")}: +${r.shortAmount} (máx ${r.max})</div>`; }).join("")
+    : `<div class="char-sub">Ninguno programado (ajústalo en Editar).</div>`;
+  document.getElementById("subModalBox").innerHTML = `
+    <h3 style="margin-top:0">Descanso Corto</h3>
+    <div class="char-sub" style="margin-bottom:10px">Dados de golpe: <strong>${s.hitDiceCur} / ${s.hitDiceMax}</strong> (${esc(s.hitDiceType)}) · Mod. CON: <strong>${fmtSign(s.conMod || 0)}</strong></div>
+    <label style="font-size:12px;font-weight:700;display:block;margin-bottom:6px">Dados de golpe a gastar:</label>
+    <input id="hdSpendInput" type="number" min="0" max="${maxSpend}" value="${maxSpend > 0 ? 1 : 0}" style="margin-bottom:10px">
+    <div class="section-hdr"><span>Recursos programados</span></div>
+    ${recHtml}
+    <div class="rest-row" style="margin-top:14px"><button class="rest-btn" onclick="closeSubModal()">Cancelar</button><button class="btn-pill accent" style="padding:9px" onclick="applyShortRest()">Aplicar</button></div>
+  `;
+  document.getElementById("subModal").className = "modal-bg open";
+}
+
+function applyShortRest() {
+  var s = getSheet();
+  saveUndoSnapshot();
+  var avail = Math.max(0, Number(s.hitDiceCur) || 0);
+  var spend = Math.max(0, Math.min(avail, parseInt(document.getElementById("hdSpendInput").value || "0", 10)));
+  var conMod = Number(s.conMod) || 0;
+  var healed = 0, rolledDetails = [], i;
+  for (i = 0; i < spend; i++) {
+    var res = evalFormula("1" + s.hitDiceType);
+    var dieVal = res.rawDice[0] || 0;
+    var gain = Math.max(0, dieVal + conMod);
+    healed += gain;
+    rolledDetails.push(dieVal + fmtSign(conMod) + "=" + gain);
+  }
+  s.hitDiceCur = avail - spend;
+  s.hpCur = Math.min(s.hpMax, (Number(s.hpCur) || 0) + healed);
+  var recoveredNames = [];
+  for (i = 0; i < s.resources.length; i++) {
+    var r = s.resources[i];
+    var amt = Number(r.shortAmount) || 0;
+    if (amt > 0 && r.cur < r.max) {
+      var before = r.cur;
+      r.cur = Math.min(r.max, r.cur + amt);
+      if (r.cur > before) recoveredNames.push((r.name || "Recurso") + " (+" + (r.cur - before) + ")");
+    }
+  }
+  saveState();
+  closeSubModal();
+  render();
+  var msg = [];
+  if (spend > 0) msg.push("+" + healed + " PG (" + rolledDetails.join(", ") + ")");
+  if (recoveredNames.length) msg.push("Recuperado: " + recoveredNames.join(", "));
+  showParchmentNotice("Descanso Corto Completado", msg.length ? msg.join("\n") : "Descanso corto aplicado.");
+}
+
+function doLongRest() {
+  var s = getSheet();
+  saveUndoSnapshot();
+  s.hpCur = s.hpMax;
+  s.hitDiceCur = Math.min(s.hitDiceMax, (Number(s.hitDiceCur) || 0) + Math.max(1, Math.floor((Number(s.hitDiceMax) || 1) / 2)));
+  var i;
+  for (i = 0; i < s.resources.length; i++) {
+    s.resources[i].cur = s.resources[i].max;
+  }
+  saveState();
+  render();
+  showParchmentNotice("Descanso Largo Completado", "Puntos de golpe al máximo, recursos restaurados y dados de golpe recuperados.");
+}
+
+function getDieSides(dieStr) {
+  var m = String(dieStr || "d8").toLowerCase().match(/d(\d+)/);
+  return m ? parseInt(m[1], 10) : 8;
+}
+
+function openLevelUp() {
+  var s = getSheet();
+  if (!s.levelUpRule) s.levelUpRule = { hpMode: "avg", addHitDice: 1, resourceId: "", resourceAdd: 0, note: "" };
+  var rule = s.levelUpRule;
+  var sides = getDieSides(s.hitDiceType);
+  var avgGain = Math.max(1, Math.floor(sides / 2) + 1 + (Number(s.conMod) || 0));
+  var resAddVal = rule.resourceAdd !== undefined ? rule.resourceAdd : 1;
+  var hdAddVal = rule.addHitDice !== undefined ? rule.addHitDice : 1;
+  var resOptsHtml = `<option value="">Ninguno</option>` + s.resources.map(function(r) {
+    return `<option value="${r.id}" ${rule.resourceId === r.id ? "selected" : ""}>${esc(r.name || "Recurso")}</option>`;
+  }).join("");
+  document.getElementById("subModalBox").innerHTML = `
+    <h3 style="margin-top:0">Subir a Nivel ${(Number(s.level) || 1) + 1}</h3>
+    <div class="char-sub" style="margin-bottom:10px">Dado de golpe: <strong>${esc(s.hitDiceType)}</strong> · Mod. CON: <strong>${fmtSign(s.conMod || 0)}</strong></div>
+    <label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px">Cálculo de Puntos de Golpe (5e):</label>
+    <select id="lvlHpMode" style="margin-bottom:10px"><option value="avg" ${rule.hpMode==="avg"?"selected":""}>Promedio estándar (${Math.floor(sides/2)+1} ${fmtSign(s.conMod||0)} = +${avgGain} PG)</option><option value="roll" ${rule.hpMode==="roll"?"selected":""}>Tirar dado (1${esc(s.hitDiceType)} ${fmtSign(s.conMod||0)}, mín. +1 PG)</option></select>
+    <label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px">Dados de golpe máximos a sumar:</label>
+    <input id="lvlHdAdd" type="number" value="${hdAddVal}" style="margin-bottom:10px">
+    <label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px">Recurso / Espacio a aumentar:</label>
+    <div class="edit-row" style="margin-bottom:10px"><select id="lvlResId">${resOptsHtml}</select><input id="lvlResAdd" type="number" style="width:75px" value="${resAddVal}" placeholder="+"></div>
+    ${rule.note ? `<div class="char-sub" style="background:rgba(255,250,240,0.6);padding:8px;border-radius:8px;border:1px solid var(--border);margin-bottom:10px">Nota: ${esc(rule.note)}</div>` : ""}
+    <div class="rest-row"><button class="rest-btn" onclick="closeSubModal()">Cancelar</button><button class="btn-pill accent" style="padding:9px" onclick="applyLevelUp()">Confirmar Nivel</button></div>
+  `;
+  document.getElementById("subModal").className = "modal-bg open";
+}
+
+function applyLevelUp() {
+  var s = getSheet();
+  saveUndoSnapshot();
+  var mode = document.getElementById("lvlHpMode").value;
+  var hdAdd = parseInt(document.getElementById("lvlHdAdd").value || "1", 10);
+  var resId = document.getElementById("lvlResId").value;
+  var resAdd = parseInt(document.getElementById("lvlResAdd").value || "0", 10);
+  var sides = getDieSides(s.hitDiceType);
+  var conMod = Number(s.conMod) || 0;
+  var hpGain = 1, hpDetail = "";
+  if (mode === "avg") {
+    hpGain = Math.max(1, Math.floor(sides / 2) + 1 + conMod);
+    hpDetail = "Promedio (" + (Math.floor(sides / 2) + 1) + fmtSign(conMod) + ")";
+  } else {
+    var r = evalFormula("1" + s.hitDiceType);
+    var dieVal = r.rawDice[0] || 1;
+    hpGain = Math.max(1, dieVal + conMod);
+    hpDetail = "Dado (" + dieVal + fmtSign(conMod) + ")";
+  }
+  s.level = (Number(s.level) || 1) + 1;
+  s.hpMax = (Number(s.hpMax) || 0) + hpGain;
+  s.hpCur = (Number(s.hpCur) || 0) + hpGain;
+  s.hitDiceMax = Math.max(1, (Number(s.hitDiceMax) || 0) + hdAdd);
+  s.hitDiceCur = Math.min(s.hitDiceMax, (Number(s.hitDiceCur) || 0) + hdAdd);
+  var resMsg = "";
+  if (resId && resAdd !== 0) {
+    var i;
+    for (i = 0; i < s.resources.length; i++) {
+      if (s.resources[i].id === resId) {
+        var target = s.resources[i];
+        target.max = Math.max(0, (Number(target.max) || 0) + resAdd);
+        target.cur = Math.min(target.max, (Number(target.cur) || 0) + Math.max(0, resAdd));
+        resMsg = "\n• " + (target.name || "Recurso") + ": máximo ahora en " + target.max;
+        break;
+      }
+    }
+  }
+  var prevRule = s.levelUpRule || {};
+  s.levelUpRule = {
+    hpMode: mode,
+    addHitDice: hdAdd,
+    resourceId: resId,
+    resourceAdd: resAdd,
+    note: prevRule.note || ""
+  };
+  saveState();
+  closeSubModal();
+  render();
+  showParchmentNotice("¡Nivel " + s.level + " Alcanzado!", "• +" + hpGain + " PG máximos [" + hpDetail + "]\n• +" + hdAdd + " Dado de golpe" + resMsg);
+}
+
+function modHp(delta) { var s = getSheet(); s.hpCur = Math.max(0, Math.min(s.hpMax, (Number(s.hpCur)||0)+delta)); saveState(); render(); }
+function toggleResource(id) {
+  if (state.editMode) return;
+  var s = getSheet(), i;
+  for (i = 0; i < s.resources.length; i++) {
+    if (s.resources[i].id === id) {
+      var r = s.resources[i];
+      r.cur = r.cur > 0 ? r.cur - 1 : r.max;
+      saveState(); render(); return;
+    }
+  }
+}
+function stepResource(id, delta, e) {
+  if (e && e.stopPropagation) e.stopPropagation();
+  var s = getSheet(), i;
+  for (i = 0; i < s.resources.length; i++) {
+    if (s.resources[i].id === id) {
+      var r = s.resources[i];
+      r.cur = Math.max(0, Math.min(r.max, r.cur + delta));
+      saveState(); render(); return;
+    }
+  }
+}
+function cycleSkillProf(idx, e) { if (e && e.stopPropagation) e.stopPropagation(); var s = getSheet(); s.skills[idx].profLevel = ((Number(s.skills[idx].profLevel)||0)+1)%3; saveState(); render(); }
+function modInv(id, delta) {
+  var s = getSheet(), i;
+  for (i = 0; i < s.inventory.length; i++) {
+    if (s.inventory[i].id === id) {
+      var it = s.inventory[i];
+      it.qty = Math.max(0, (Number(it.qty)||0)+delta);
+      saveState(); render(); return;
+    }
+  }
+}
+function openSheet(id) { state.activeId = id; state.view = "sheet"; state.editMode = false; state.undoSnapshot = null; saveState(); render(); }
+function goHub() { state.view = "hub"; state.editMode = false; state.undoSnapshot = null; render(); }
+
+function createBlankSheet() {
+  var s = blankSheet("Personaje " + (state.sheets.length + 1));
+  state.sheets.push(s);
+  state.activeId = s.id;
+  state.view = "sheet";
+  state.editMode = true;
+  saveState();
+  render();
+}
+
+function duplicateSheet(id, e) {
+  if (e && e.stopPropagation) e.stopPropagation();
+  var idx = findSheetIndex(id);
+  if (idx === -1) return;
+  var copy = cloneData(state.sheets[idx]);
+  copy.id = "sheet_" + new Date().getTime() + "_" + Math.floor(Math.random() * 1000);
+  copy.name = copy.name + " (Copia)";
+  state.sheets.push(copy);
+  saveState();
+  render();
+}
+
+function deleteSheet(id, e) {
+  if (e && e.stopPropagation) e.stopPropagation();
+  var next = [], i;
+  for (i = 0; i < state.sheets.length; i++) {
+    if (state.sheets[i].id !== id) next.push(state.sheets[i]);
+  }
+  state.sheets = next;
+  state.activeId = state.sheets[0] ? state.sheets[0].id : null;
+  saveState();
+  render();
+}
+
+function exportData() {
+  var b = new Blob([JSON.stringify(state.sheets, null, 2)], { type: "application/json" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(b);
+  a.download = "codice_dnd_fichas.json";
+  a.click();
+}
+
+function importData(e) {
+  var f = e.target.files[0];
+  if (!f) return;
+  var rd = new FileReader();
+  rd.onload = function(ev) {
+    try {
+      var imp = JSON.parse(ev.target.result);
+      if (imp && imp.length !== undefined && typeof imp.map === "function") {
+        state.sheets = imp;
+        state.activeId = imp[0] ? imp[0].id : null;
+        saveState();
+        render();
+      }
+    } catch (err) {
+      showParchmentNotice("Archivo No Válido", "El archivo JSON seleccionado no tiene un formato válido de fichas.");
+    }
+  };
+  rd.readAsText(f);
+}
+
+function renderHub() {
+  var sheetsHtml = "";
+  if (state.sheets.length) {
+    sheetsHtml = `<div style="margin-bottom:12px">` + state.sheets.map(function(sh) {
+      return `<div class="hub-card" onclick="openSheet('${sh.id}')"><div><div style="font-size:18px;font-weight:800">${esc(sh.name)} <span style="font-size:12px;color:var(--accent)">· Nv ${sh.level || 1}</span></div><div class="char-sub">${esc(sh.subtitle || "Clase/Campaña/Subclase/etc...")}</div><div class="char-sub" style="margin-top:4px;font-weight:700;color:var(--ink)">PG: ${sh.hpCur} / ${sh.hpMax} · DG: ${sh.hitDiceCur}/${sh.hitDiceMax} (${esc(sh.hitDiceType)})</div></div><div style="display:flex;flex-direction:column;gap:5px"><button class="btn-pill" onclick="duplicateSheet('${sh.id}',event)">Duplicar</button><button class="btn-del" onclick="deleteSheet('${sh.id}',event)">Borrar</button></div></div>`;
+    }).join("") + `</div>`;
+  } else {
+    sheetsHtml = `<div class="empty-hub"><div style="font-size:16px;font-weight:800;margin-bottom:4px">Aún no hay personajes guardados</div><div class="char-sub" style="margin-bottom:12px">Crea tu primera ficha de D&amp;D oficial o homebrew para comenzar.</div><button class="btn-pill accent" onclick="createBlankSheet()">+ Crear primera ficha</button></div>`;
+  }
+  var installBtn = deferredInstallPrompt
+    ? `<button class="btn-pill" onclick="triggerPwaInstall()">⬇ Instalar App</button>`
+    : `<button class="btn-pill" onclick="triggerPwaInstall()">+ Acceso</button>`;
+  document.getElementById("app").innerHTML = `
+    <div class="topbar"><div><div style="font-size:20px;font-weight:900">Crea tu ficha</div><div class="char-sub">Fichas para D&amp;D (oficial y homebrew)</div></div><div class="top-actions">${installBtn}<button class="btn-pill accent" onclick="createBlankSheet()">+ Nueva</button></div></div>
+    ${sheetsHtml}
+    <div class="panel" style="padding:10px"><div class="section-hdr" style="margin-top:0"><span>Aplicación y Acceso Directo</span></div><div class="char-sub" style="margin-bottom:8px">Sube este archivo como <strong>index.html</strong> en GitHub Pages o Cloudflare Pages y ábrelo por HTTPS para instalarlo como app o acceso directo.</div><button class="rest-btn" style="width:100%" onclick="triggerPwaInstall()">Instalar o agregar a pantalla principal</button></div>
+    <div class="panel" style="padding:10px"><div class="section-hdr" style="margin-top:0"><span>Respaldo de Datos</span></div><div class="rest-row" style="margin-top:4px"><button class="rest-btn" onclick="exportData()">Exportar (.json)</button><label class="rest-btn" style="text-align:center;cursor:pointer">Importar (.json)<input type="file" accept=".json" style="display:none" onchange="importData(event)"></label></div></div>
+  `;
+}
+
+function renderTopAndPanel(s, ed, hpPct) {
+  if (!s.levelUpRule) s.levelUpRule = { hpMode: "avg", addHitDice: 1, resourceId: "", resourceAdd: 0, note: "" };
+  var topActions = "";
+  if (!ed && state.undoSnapshot) topActions += `<button class="btn-pill" onclick="undoLastChange()">↶ Deshacer</button>`;
+  if (!ed) topActions += `<button class="btn-pill accent" onclick="openLevelUp()">▲ Nivel ${s.level || 1}</button>`;
+  topActions += `<button class="btn-pill ${ed ? "active" : ""}" onclick="state.editMode=!state.editMode;render()">${ed ? "✓ Listo" : "✎ Editar"}</button>`;
+
+  var headerHtml = ed
+    ? `<div class="edit-row"><input style="font-size:17px;font-weight:800" placeholder="Nombre del personaje" value="${esc(s.name)}" oninput="getSheet().name=this.value;saveState()"><input type="number" style="width:72px" title="Nivel" value="${s.level || 1}" oninput="getSheet().level=Number(this.value);saveState()"></div><input style="margin-bottom:6px" placeholder="Clase/Campaña/Subclase/etc..." value="${esc(s.subtitle)}" oninput="getSheet().subtitle=this.value;saveState()"><input style="margin-bottom:6px" placeholder="Rasgos, notas o trasfondo..." value="${esc(s.notes)}" oninput="getSheet().notes=this.value;saveState()"><div class="edit-row" style="margin-bottom:6px"><span class="char-sub" style="white-space:nowrap">Mod. CON:</span><input type="number" style="width:85px" placeholder="mod de Con" value="${s.conMod || 0}" oninput="getSheet().conMod=Number(this.value);saveState()"></div><input placeholder="Nota al subir de nivel..." value="${esc(s.levelUpRule.note || "")}" oninput="getSheet().levelUpRule.note=this.value;saveState()">`
+    : `<h1 class="char-name">${esc(s.name)} <span style="font-size:14px;color:var(--accent)">· Nivel ${s.level || 1}</span></h1><div class="char-sub">${esc(s.subtitle || "Clase/Campaña/Subclase/etc...")}</div>${s.notes ? `<div class="char-sub">${esc(s.notes)}</div>` : ""}`;
+
+  var topStatsHtml = s.topStats.map(function(t, idx) {
+    if (ed) {
+      return `<div class="stat-tile" style="padding:7px;text-align:left"><div style="display:flex;gap:3px;margin-bottom:4px"><input style="font-size:11px" placeholder="Etiqueta" value="${esc(t.label)}" oninput="getSheet().topStats[${idx}].label=this.value;saveState()"><button class="btn-del" style="padding:2px 6px" onclick="getSheet().topStats.splice(${idx},1);saveState();render()">✕</button></div><input style="font-size:12px;font-weight:700;margin-bottom:4px" placeholder="Valor" value="${esc(t.val)}" oninput="getSheet().topStats[${idx}].val=this.value;saveState()"><input style="font-size:11px" placeholder="Dado (1d20+2)" value="${esc(t.roll||"")}" oninput="getSheet().topStats[${idx}].roll=this.value;saveState()"></div>`;
+    }
+    var rollAttr = t.roll ? `onclick="openRoll({title:'${esc((t.label||"TIRADA").toUpperCase())}',formula:'${esc(t.roll)}'})"` : "";
+    return `<div class="stat-tile ${t.roll ? "rollable" : ""}" ${rollAttr}>${t.roll ? `<span class="dice-badge">dado</span>` : ""}<div class="stat-val">${esc(t.val || "—")}</div><div class="stat-lbl">${esc(t.label || "Casilla")}</div></div>`;
+  }).join("");
+
+  var hpCenterHtml = ed
+    ? `<div style="display:flex;gap:4px;margin-top:4px"><input type="number" style="width:65px;text-align:center" value="${s.hpCur}" oninput="getSheet().hpCur=Number(this.value);saveState()"><span>/</span><input type="number" style="width:65px;text-align:center" value="${s.hpMax}" oninput="getSheet().hpMax=Number(this.value);saveState()"></div>`
+    : `<div class="hp-nums">${s.hpCur} <span>/ ${s.hpMax}</span></div>`;
+
+  var hdTileHtml = ed
+    ? `<div class="res-tile"><div class="res-name">Dados de Golpe</div><div style="display:flex;gap:4px;margin-bottom:4px"><input type="number" title="Actual" placeholder="Act" value="${s.hitDiceCur}" oninput="getSheet().hitDiceCur=Number(this.value);saveState()"><input type="number" title="Máximo" placeholder="Máx" value="${s.hitDiceMax}" oninput="getSheet().hitDiceMax=Number(this.value);saveState()"></div><input placeholder="d8" value="${esc(s.hitDiceType)}" oninput="getSheet().hitDiceType=this.value;saveState()"></div>`
+    : `<div class="res-tile"><div class="res-name">Dados de Golpe</div><div class="res-num-row"><span>${s.hitDiceCur} / ${s.hitDiceMax} · ${esc(s.hitDiceType)}</span></div></div>`;
+
+  var resTilesHtml = s.resources.map(function(r, idx) {
+    if (ed) {
+      return `<div class="res-tile"><input style="margin-bottom:4px;font-size:11px" placeholder="Ej. Espacios Nv.1 / Ki" value="${esc(r.name)}" oninput="getSheet().resources[${idx}].name=this.value;saveState()"><div class="edit-row" style="margin-bottom:4px"><input type="number" placeholder="Máx" title="Máximo" value="${r.max}" oninput="getSheet().resources[${idx}].max=Number(this.value);getSheet().resources[${idx}].cur=Number(this.value);saveState()"><input type="number" placeholder="+DC" title="Recupera en Descanso Corto" value="${r.shortAmount||0}" oninput="getSheet().resources[${idx}].shortAmount=Number(this.value);saveState()"><button class="btn-del" onclick="getSheet().resources.splice(${idx},1);saveState();render()">✕</button></div><div style="font-size:10px;color:var(--ink-muted)">+DC = recupera en descanso corto</div></div>`;
+    }
+    var dotsHtml = "";
+    var k;
+    for (k = 0; k < r.max; k++) dotsHtml += `<div class="dot ${k < r.cur ? "filled" : ""}"></div>`;
+    var innerRes = r.max <= 6
+      ? `<div class="dots">${dotsHtml}</div>`
+      : `<div class="res-num-row"><span>${r.cur} / ${r.max}</span><div><button class="mini-btn" style="width:24px;height:24px" onclick="stepResource('${r.id}',-1,event)">-</button><button class="mini-btn" style="width:24px;height:24px" onclick="stepResource('${r.id}',1,event)">+</button></div></div>`;
+    return `<div class="res-tile" onclick="toggleResource('${r.id}')"><div class="res-name">${esc(r.name || "Recurso")}</div>${innerRes}</div>`;
+  }).join("");
+
+  var shortRestProgHtml = "";
+  if (ed) {
+    var progRows = s.resources.length
+      ? s.resources.map(function(r, idx) {
+          return `<div class="edit-row" style="margin-bottom:5px"><span style="flex:1;font-size:12px;font-weight:700">${esc(r.name || ("Recurso " + (idx+1)))} (máx ${r.max})</span><span style="font-size:11px;color:var(--ink-muted)">Recupera:</span><input type="number" min="0" style="width:68px" value="${r.shortAmount||0}" oninput="getSheet().resources[${idx}].shortAmount=Number(this.value);saveState()"></div>`;
+        }).join("")
+      : `<div class="char-sub" style="font-size:12px">Añade primero un recurso o espacio arriba para programar cuánto recupera en descanso corto.</div>`;
+    shortRestProgHtml = `<button class="btn-add" onclick="getSheet().resources.push({id:'r'+new Date().getTime(),name:'',cur:2,max:2,shortAmount:1});saveState();render()">+ Añadir recurso o espacio de conjuro</button><div style="margin-top:8px;padding:8px;border-radius:8px;background:rgba(216,200,166,0.45);border:1px solid var(--border)"><div class="res-name" style="margin-bottom:6px">Programar Descanso Corto (+DC por recurso)</div>${progRows}</div>`;
+  }
+
+  return `
+    <div class="topbar"><button class="btn-pill" onclick="goHub()">‹ Fichas</button><div class="top-actions">${topActions}</div></div>
+    <div class="header-box">${headerHtml}</div>
+    <div class="grid-3">${topStatsHtml}</div>
+    ${ed ? `<button class="btn-add" style="margin-bottom:10px" onclick="getSheet().topStats.push({id:'t'+new Date().getTime(),label:'',val:'',roll:''});saveState();render()">+ Añadir casilla superior</button>` : ""}
+    <div class="panel"><div class="hp-row"><button class="circle-btn" onclick="modHp(-1)">−</button><div class="hp-center"><div class="hp-title">Puntos de Golpe</div>${hpCenterHtml}</div><button class="circle-btn" onclick="modHp(1)">+</button></div><div class="hp-bar-bg"><div class="hp-bar-fill" style="width:${hpPct}%"></div></div><div class="res-grid">${hdTileHtml}${resTilesHtml}</div>${shortRestProgHtml}<div class="rest-row"><button class="rest-btn" onclick="openShortRest()">Descanso corto</button><button class="rest-btn" onclick="doLongRest()">Descanso largo</button></div></div>
+    <div class="tabs"><div class="tab ${state.tab==="attrs"?"active":""}" onclick="state.tab='attrs';render()">Características</div><div class="tab ${state.tab==="skills"?"active":""}" onclick="state.tab='skills';render()">Habilidades</div><div class="tab ${state.tab==="combat"?"active":""}" onclick="state.tab='combat';render()">Combate</div><div class="tab ${state.tab==="spells"?"active":""}" onclick="state.tab='spells';render()">Conjuros</div><div class="tab ${state.tab==="inv"?"active":""}" onclick="state.tab='inv';render()">Inventario</div><div class="tab ${state.tab==="dice"?"active":""}" onclick="state.tab='dice';render()">Dados</div></div>
+  `;
+}
+
+function render() {
+  if (state.view === "hub" || !state.sheets.length) return renderHub();
+  var s = getSheet();
+  var ed = state.editMode;
+  var hpPct = s.hpMax > 0 ? Math.min(100, Math.max(0, (s.hpCur / s.hpMax) * 100)) : 0;
+  var profs = s.proficiencies || { languages: "", tools: "", extra: "" };
+  var html = renderTopAndPanel(s, ed, hpPct);
+
+  if (state.tab === "attrs") {
+    var attrsHtml = s.attrs.map(function(a, idx) {
+      var shortName = esc((a.name || "car.").slice(0, 3));
+      var modLbl = a.mod ? fmtSign(a.mod) : ("mod de " + shortName);
+      var saveLbl = a.save ? fmtSign(a.save) : ("mod de " + shortName);
+      if (ed) {
+        return `<div class="attr-tile"><div style="padding:7px"><input style="font-size:11px;margin-bottom:4px" value="${esc(a.name)}" oninput="getSheet().attrs[${idx}].name=this.value;saveState()"><input type="number" placeholder="Valor" value="${a.score}" oninput="var v=Number(this.value);var at=getSheet().attrs[${idx}];at.score=v;at.mod=calcMod5e(v);if(at.id==='con')getSheet().conMod=at.mod;saveState();render()"><div style="display:flex;gap:3px;margin-top:4px"><input type="number" placeholder="mod de ${shortName}" value="${a.mod}" oninput="getSheet().attrs[${idx}].mod=Number(this.value);saveState()"><input type="number" placeholder="salv. ${shortName}" value="${a.save}" oninput="getSheet().attrs[${idx}].save=Number(this.value);saveState()"></div></div></div>`;
+      }
+      return `<div class="attr-tile"><div class="attr-top" onclick="openRoll({title:'PRUEBA DE ${esc((a.name||"CAR.").toUpperCase())}',formula:'1d20${fmtSign(a.mod)}'})"><div class="attr-name">${esc(a.name)}</div><div class="attr-mod" style="${!a.mod?"font-size:12px;color:var(--ink-muted)":""}">${modLbl}</div><div class="attr-score">${a.score}</div></div><div class="attr-save" onclick="openRoll({title:'SALVACIÓN DE ${esc((a.name||"CAR.").toUpperCase())}',formula:'1d20${fmtSign(a.save)}'})">${a.prof?"●":"○"} ${saveLbl}</div></div>`;
+    }).join("");
+    html += `<div class="section-hdr"><span>Características</span><span>${ed ? "Auto-calcula mod o edítalo" : "Prueba arriba · Salvación abajo"}</span></div><div class="grid-3">${attrsHtml}</div>`;
+  }
+
+  if (state.tab === "skills") {
+    var filtered = s.skills.filter(function(sk) {
+      return sk.name.toLowerCase().indexOf(state.skillFilter.toLowerCase()) !== -1;
+    });
+    var markFor = function(lvl) { return lvl === 2 ? "◎" : (lvl === 1 ? "●" : "○"); };
+    var skillsHtml = filtered.map(function(sk) {
+      var ri = -1, k;
+      for (k = 0; k < s.skills.length; k++) { if (s.skills[k].id === sk.id) { ri = k; break; } }
+      var lvl = Number(sk.profLevel) || 0;
+      var skDisp = sk.mod ? fmtSign(sk.mod) : ("mod de " + esc(sk.name || "hab."));
+      if (ed) {
+        return `<div class="panel" style="padding:8px;margin:0"><input style="margin-bottom:4px" placeholder="Habilidad" value="${esc(sk.name)}" oninput="getSheet().skills[${ri}].name=this.value;saveState()"><div style="display:flex;gap:4px"><input type="number" placeholder="mod de ${esc(sk.name || "hab.")}" value="${sk.mod}" oninput="getSheet().skills[${ri}].mod=Number(this.value);saveState()"><button class="mini-btn" onclick="cycleSkillProf(${ri},event)">${markFor(lvl)}</button><button class="btn-del" onclick="getSheet().skills.splice(${ri},1);saveState();render()">✕</button></div></div>`;
+      }
+      return `<div class="skill-btn" onclick="openRoll({title:'PRUEBA DE ${esc((sk.name||"HABILIDAD").toUpperCase())}',formula:'1d20${fmtSign(sk.mod)}'})"><div class="skill-left"><span class="prof-mark" onclick="cycleSkillProf(${ri},event)">${markFor(lvl)}</span><span>${esc(sk.name || "Habilidad")}</span></div><span style="${!sk.mod?"font-size:11px;color:var(--ink-muted)":""}">${skDisp}</span></div>`;
+    }).join("");
+    var compHtml = ed
+      ? `<div class="edit-row"><span class="comp-lbl" style="width:95px">Idiomas:</span><input placeholder="Idiomas..." value="${esc(profs.languages)}" oninput="getSheet().proficiencies.languages=this.value;saveState()"></div><div class="edit-row"><span class="comp-lbl" style="width:95px">Herramientas:</span><input placeholder="Herramientas..." value="${esc(profs.tools)}" oninput="getSheet().proficiencies.tools=this.value;saveState()"></div><div class="edit-row" style="margin:0"><span class="comp-lbl" style="width:95px">Competencias:</span><input placeholder="Armas, armaduras, etc..." value="${esc(profs.extra)}" oninput="getSheet().proficiencies.extra=this.value;saveState()"></div>`
+      : `<div class="comp-row"><span class="comp-lbl">Idiomas</span><span class="comp-val">${esc(profs.languages || "—")}</span></div><div class="comp-row"><span class="comp-lbl">Herramientas</span><span class="comp-val">${esc(profs.tools || "—")}</span></div><div class="comp-row"><span class="comp-lbl">Competencias</span><span class="comp-val">${esc(profs.extra || "—")}</span></div>`;
+    html += `<div class="section-hdr"><span>Habilidades</span><span>Toca marca para ○ / ● / ◎</span></div>${!ed && s.skills.length ? `<input style="margin-bottom:8px" placeholder="Buscar habilidad..." value="${esc(state.skillFilter)}" oninput="state.skillFilter=this.value;render()">` : ""}<div class="skill-grid">${skillsHtml}</div>${!ed && !s.skills.length ? `<div class="char-sub" style="text-align:center;padding:8px">Sin habilidades registradas aún (añádelas en Editar).</div>` : ""}${ed ? `<button class="btn-add" style="margin-top:8px" onclick="getSheet().skills.push({id:'s'+new Date().getTime(),name:'',mod:0,profLevel:0});saveState();render()">+ Añadir habilidad</button>` : ""}<div class="comp-box"><div style="margin-bottom:6px;font-weight:700;color:var(--ink-muted)">● Competente &nbsp;&nbsp; ◎ Pericia</div>${compHtml}</div>`;
+  }
+
+  if (state.tab === "combat") {
+    html += `<div class="section-hdr"><span>Combate y Ataques</span><span>Toca Impacto o Daño</span></div>`;
+    var idx;
+    for (idx = 0; idx < s.weapons.length; idx++) {
+      var w = s.weapons[idx];
+      if (ed) {
+        html += `<div class="panel"><div class="edit-row"><input placeholder="Arma o ataque" value="${esc(w.name)}" oninput="getSheet().weapons[${idx}].name=this.value;saveState()"><button class="btn-del" onclick="getSheet().weapons.splice(${idx},1);saveState();render()">✕</button></div><input style="margin-bottom:6px" placeholder="Propiedad o nota..." value="${esc(w.note)}" oninput="getSheet().weapons[${idx}].note=this.value;saveState()"><div class="edit-row"><input placeholder="Stat (ej. DES)" value="${esc(w.statLbl||"")}" oninput="getSheet().weapons[${idx}].statLbl=this.value;saveState()"><input type="number" placeholder="Mod" value="${w.modVal||0}" oninput="getSheet().weapons[${idx}].modVal=Number(this.value);saveState()"><input type="number" placeholder="Comp" value="${w.profVal||0}" oninput="getSheet().weapons[${idx}].profVal=Number(this.value);saveState()"></div><div class="edit-row" style="margin:0"><input placeholder="Impacto (ej. 1d20+4)" value="${esc(w.atk)}" oninput="getSheet().weapons[${idx}].atk=this.value;saveState()"><input placeholder="Daño (ej. 1d8+2)" value="${esc(w.dmg)}" oninput="getSheet().weapons[${idx}].dmg=this.value;saveState()"></div></div>`;
+      } else {
+        html += `<div class="weapon-card"><div class="weapon-info"><div class="weapon-name">${esc(w.name || "Ataque")}</div><div class="weapon-note">${esc(w.note)}</div></div><div class="weapon-btns">${w.atk?`<div class="roll-box" onclick="openWeaponAttack(${idx})"><div class="roll-box-lbl">Impacto</div><div class="roll-box-val">${esc(w.atk)}</div></div>`:""}${w.dmg?`<div class="roll-box" onclick="openWeaponDamage(${idx})"><div class="roll-box-lbl">Daño</div><div class="roll-box-val">${esc(w.dmg)}</div></div>`:""}</div></div>`;
+      }
+    }
+    if (ed) html += `<button class="btn-add" onclick="getSheet().weapons.push({id:'w'+new Date().getTime(),name:'',note:'',statLbl:'',modVal:0,profVal:0,atk:'',dmg:'',dmgLbl:''});saveState();render()">+ Añadir arma</button>`;
+  }
+
+  if (state.tab === "spells") {
+    var spellsHtml = s.spells.map(function(sp, idx) {
+      if (ed) {
+        return `<div class="panel"><div class="edit-row"><input placeholder="Nombre del conjuro o rasgo" value="${esc(sp.name)}" oninput="getSheet().spells[${idx}].name=this.value;saveState()"><button class="btn-del" onclick="getSheet().spells.splice(${idx},1);saveState();render()">✕</button></div><textarea rows="2" style="margin-bottom:6px" placeholder="Descripción o efecto..." oninput="getSheet().spells[${idx}].detail=this.value;saveState()">${esc(sp.detail)}</textarea><div class="edit-row" style="margin:0"><input placeholder="Etiqueta tirada (ej. Daño)" value="${esc(sp.rollLbl||"")}" oninput="getSheet().spells[${idx}].rollLbl=this.value;saveState()"><input placeholder="Fórmula (ej. 3d4+3)" value="${esc(sp.rollFormula||"")}" oninput="getSheet().spells[${idx}].rollFormula=this.value;saveState()"></div></div>`;
+      }
+      return `<div class="weapon-card"><div class="weapon-info"><div class="weapon-name">${esc(sp.name || "Conjuro / Rasgo")}</div><div class="weapon-note" style="white-space:pre-line">${esc(sp.detail)}</div></div>${sp.rollFormula ? `<div class="roll-box" onclick="openSpellRoll(${idx})"><div class="roll-box-lbl">${esc(sp.rollLbl||"Tirar")}</div><div class="roll-box-val">${esc(sp.rollFormula)}</div></div>` : ""}</div>`;
+    }).join("");
+    html += `<div class="section-hdr"><span>Conjuros y Rasgos</span></div>` + spellsHtml + (ed ? `<button class="btn-add" onclick="getSheet().spells.push({id:'sp'+new Date().getTime(),name:'',detail:'',rollLbl:'',rollFormula:''});saveState();render()">+ Añadir conjuro o rasgo</button>` : "");
+  }
+
+  if (state.tab === "inv") {
+    var invHtml = s.inventory.map(function(it, idx) {
+      if (ed) {
+        return `<div class="panel" style="padding:10px"><div class="edit-row"><input placeholder="Objeto" value="${esc(it.name)}" oninput="getSheet().inventory[${idx}].name=this.value;saveState()"><input type="number" style="width:75px" value="${it.qty}" oninput="getSheet().inventory[${idx}].qty=Number(this.value);saveState()"><button class="btn-del" onclick="getSheet().inventory.splice(${idx},1);saveState();render()">✕</button></div><input placeholder="Nota..." value="${esc(it.note)}" oninput="getSheet().inventory[${idx}].note=this.value;saveState()"></div>`;
+      }
+      return `<div class="inv-item"><div><div style="font-weight:800;font-size:14px">${esc(it.name || "Objeto")}</div>${it.note ? `<div style="font-size:12px;color:var(--ink-muted)">${esc(it.note)}</div>` : ""}</div><div class="qty-ctrl"><button class="mini-btn" onclick="modInv('${it.id}',-1)">−</button><span style="min-width:24px;text-align:center;font-weight:800">${it.qty}</span><button class="mini-btn" onclick="modInv('${it.id}',1)">+</button></div></div>`;
+    }).join("");
+    html += `<div class="section-hdr"><span>Consumibles e Inventario</span></div>` + invHtml + (ed ? `<button class="btn-add" onclick="getSheet().inventory.push({id:'i'+new Date().getTime(),name:'',qty:1,note:''});saveState();render()">+ Añadir objeto</button>` : "");
+  }
+
+  if (state.tab === "dice") {
+    var diceBtnsHtml = s.freeDice.map(function(f, idx) {
+      if (ed) {
+        return `<div class="edit-row" style="margin:0"><input placeholder="1d6" value="${esc(f)}" oninput="getSheet().freeDice[${idx}]=this.value;saveState()"><button class="btn-del" onclick="getSheet().freeDice.splice(${idx},1);saveState();render()">✕</button></div>`;
+      }
+      return `<div class="skill-btn" style="justify-content:center" onclick="appendDieToBuilder('${esc(f)}')"><span>${esc(f)}</span></div>`;
+    }).join("");
+    html += `<div class="section-hdr"><span>Dados Libres</span><span>Toca para armar tirada</span></div><div class="skill-grid" style="margin-bottom:10px">${diceBtnsHtml}</div>${ed ? `<button class="btn-add" style="margin-bottom:10px" onclick="getSheet().freeDice.push('1d6');saveState();render()">+ Añadir botón de dado</button>` : ""}<div class="panel"><div class="res-name">Construcción de Tirada</div><div class="edit-row"><input value="${esc(state.diceBuilder)}" placeholder="Toca dados arriba..." oninput="state.diceBuilder=this.value"><button class="mini-btn" style="width:auto;padding:0 10px" onclick="state.diceBuilder='';render()">Limpiar</button></div><div class="edit-row" style="margin-bottom:0"><button class="rest-btn" onclick="addModToBuilder(-1)">−1</button><button class="rest-btn" onclick="addModToBuilder(1)">+1</button><button class="btn-pill accent" style="padding:9px 16px;white-space:nowrap" onclick="openRoll({title:'TIRADA LIBRE',formula:state.diceBuilder||'1d20'})">Rol</button></div></div>`;
+  }
+
+  document.getElementById("app").innerHTML = html;
+}
+
+function openWeaponAttack(idx) {
+  var w = getSheet().weapons[idx];
+  if (!w || !w.atk) return;
+  openRoll({ title: (w.name || "ATAQUE").toUpperCase(), formula: w.atk, isAttack: true, statLbl: w.statLbl || "", modVal: Number(w.modVal || 0), profVal: Number(w.profVal || 0), trait: w.note || "", dmgFormula: w.dmg || "", dmgTitle: "Daño de " + (w.name || "Ataque") });
+}
+function openWeaponDamage(idx) {
+  var w = getSheet().weapons[idx];
+  if (!w || !w.dmg) return;
+  openRoll({ title: ("DAÑO DE " + (w.name || "ATAQUE")).toUpperCase(), formula: w.dmg, trait: w.note || "" });
+}
+function openSpellRoll(idx) {
+  var sp = getSheet().spells[idx];
+  if (!sp || !sp.rollFormula) return;
+  openRoll({ title: (sp.rollLbl || sp.name || "CONJURO").toUpperCase(), formula: sp.rollFormula });
+}
+function esc(str) {
+  return String(str !== undefined && str !== null ? str : "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+
+try {
+  loadState();
+  render();
+} catch (err) {
+  var diag = document.getElementById("bootDiag");
+  if (diag) diag.textContent = "Error al renderizar: " + (err && err.message ? err.message : String(err));
+}
+</script>
+
+<script>
+try {
+  if (navigator.serviceWorker && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+    window.addEventListener("load", function() {
+      var swScript = [
+        'const CACHE_NAME = "codice-dnd-pwa-v1";',
+        'self.addEventListener("install", (event) => {',
+        '  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(["./", "./index.html"]).catch(() => {})));',
+        '  self.skipWaiting();',
+        '});',
+        'self.addEventListener("activate", (event) => {',
+        '  event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))));',
+        '  self.clients.claim();',
+        '});',
+        'self.addEventListener("fetch", (event) => {',
+        '  if (event.request.method !== "GET") return;',
+        '  event.respondWith(caches.match(event.request).then((cached) => {',
+        '    const net = fetch(event.request).then((res) => {',
+        '      if (res && res.status === 200) {',
+        '        const copy = res.clone();',
+        '        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)).catch(() => {});',
+        '      }',
+        '      return res;',
+        '    }).catch(() => cached);',
+        '    return cached || net;',
+        '  }));',
+        '});'
+      ].join("\n");
+      var swBlob = new Blob([swScript], { type: "application/javascript" });
+      var swUrl = URL.createObjectURL(swBlob);
+      navigator.serviceWorker.register(swUrl).catch(function() {});
+    });
+  }
+
+  window.addEventListener("beforeinstallprompt", function(e) {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    if (typeof render === "function") render();
+  });
+
+  window.addEventListener("appinstalled", function() {
+    deferredInstallPrompt = null;
+    if (typeof render === "function") render();
+  });
+} catch (e) {}
+
+function triggerPwaInstall() {
+  if (deferredInstallPrompt) {
+    deferredInstallPrompt.prompt();
+    deferredInstallPrompt.userChoice.then(function() {
+      deferredInstallPrompt = null;
+      render();
+    }, function() {
+      deferredInstallPrompt = null;
+      render();
+    });
+  } else {
+    showParchmentNotice("Instalar o Acceso Directo", "Abre el menú del navegador (⋮ o compartir) y selecciona 'Instalar aplicación' o 'Agregar a pantalla principal'.");
+  }
+}
+</script>
+
+</body>
+</html>
